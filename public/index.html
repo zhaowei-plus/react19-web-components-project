@@ -1,0 +1,27 @@
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Web Component 示例</title>
+</head>
+<body>
+<!-- 使用自定义元素 -->
+<greeting-wc name="React Web Component Build Demo" id="greetingElement"></greeting-wc>
+
+<!-- Webpack 会自动注入打包后的脚本 -->
+<script>
+  // 等待 DOM 加载完成
+  document.addEventListener('DOMContentLoaded', () => {
+    const greetingElement = document.getElementById('greetingElement');
+    if (greetingElement) {
+      // 设置 onClick 函数
+      greetingElement.addEventListener('click', () => {
+        console.log('按钮被点击了！')
+      });
+    }
+  });
+</script>
+</body>
+</html>
